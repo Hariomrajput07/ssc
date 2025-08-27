@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#b30000" />
+  <meta name="description" content="SSC एग्ज़ाम न्यूज़ कवरेज - आरोप, टाइमलाइन, आधिकारिक बयान, छात्रों की प्रतिक्रियाएँ" />
+  <title>SSC एग्ज़ाम विशेष कवरेज | इन-डेप्थ रिपोर्ट</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --brand:#b30000;         /* Primary (news red) */
+      --brand-dark:#861212;
+      --ink:#101114;           /* Text */
+      --muted:#5b5e66;         /* Muted text */
+      --bg:#ffffff;            /* Light bg */
+      --card:#ffffff;          /* Card bg */
+      --line:#e9eaee;          /* Borders */
+      --accent:#ffd54d;        /* Highlight */
+      --ok:#14a44d;            /* Good */
+      --warn:#f39c12;          /* Warning */
+    }
+    [data-theme="dark"]{
+      --bg:#0e0f12;
+      --card:#16181d;
+      --ink:#f2f3f5;
+      --muted:#a6adbb;
+      --line:#252932;
+      --accent:#ffcc33;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:"Hind","Inter",system-ui,-apple-system,Segoe UI,Roboto;line-height:1.6}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+    header.topbar{
+      position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)
+    }
+    .topbar-inner{display:flex;align-items:center;gap:14px;padding:10px 0}
+    .logo{
+      display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.3px
+    }
+    .logo-badge{
+      width:36px;height:36px;border-radius:10px;background:linear-gradient(180deg,var(--brand),var(--brand-dark));
+      display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 6px 18px rgba(179,0,0,.25)
+    }
+    .logo span{font-size:20px}
+    .nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+    .nav a{color:var(--ink);font-weight:600}
+    .btn{
+      border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:12px;font-weight:600
+    }
+    .btn.brand{background:var(--brand);border-color:var(--brand);color:#fff}
+    .btn.ghost{background:transparent}
+    .theme-toggle{cursor:pointer}
+
+    /* Breaking ticker */
+    .breaking{
+      background:linear-gradient(90deg,var(--brand),var(--brand-dark));
+      color:#fff;border-bottom:2px solid #00000022
+    }
+    .breaking-inner{display:flex;gap:14px;align-items:center;padding:8px 0}
+    .pill{background:#00000022;padding:4px 10px;border-radius:999px;font-weight:700;letter-spacing:.4px}
+    .marquee{overflow:hidden;white-space:nowrap;mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent)}
+    .marquee span{display:inline-block;padding-left:100%;animation:slide 18s linear infinite}
+    @keyframes slide{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+
+    /* Hero */
+    .hero{padding:22px 0;border-bottom:1px solid var(--line)}
+    .grid{display:grid;gap:16px}
+    .hero-grid{grid-template-columns:1.3fr .7fr}
+    .card{
+      background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;
+      box-shadow:0 8px 24px rgba(0,0,0,.04)
+    }
+    .card img{width:100%;height:280px;object-fit:cover;border-radius:14px}
+    .meta{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px}
+    .badge{background:var(--accent);color:#000;padding:4px 10px;border-radius:999px;font-weight:800;letter-spacing:.3px}
+
+    /* Article layout */
+    .article{padding:24px 0}
+    .article h1{font-size:34px;line-height:1.2;margin:0 0 10px;font-weight:800}
+    .article h2{font-size:22px;margin:26px 0 10px}
+    .article p{font-size:18px;margin:10px 0}
+    .byline{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:14px}
+    .keypoints{display:grid;gap:10px;margin:14px 0;padding:12px;border:1px dashed var(--line);border-radius:14px;background:rgba(255,213,77,.12)}
+    .keypoints li{margin-left:18px}
+    .quote{border-left:4px solid var(--brand);padding-left:14px;font-style:italic;background:rgba(179,0,0,.06);border-radius:6px}
+    .note{font-size:14px;color:var(--muted)}
+    .timeline{border-left:3px solid var(--line);padding-left:14px;display:grid;gap:12px}
+    .t-item{position:relative}
+    .t-item::before{
+      content:"";position:absolute;left:-20px;top:4px;width:10px;height:10px;background:var(--brand);border-radius:50%
+    }
+    .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .tag{border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:14px}
+
+    /* Side rail */
+    .side .mini-card{display:grid;grid-template-columns:84px 1fr;gap:10px;border-bottom:1px dashed var(--line);padding:10px 0}
+    .side img{width:84px;height:64px;border-radius:10px;object-fit:cover}
+
+    footer{margin-top:28px;border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+    .footer-links{display:flex;gap:16px;flex-wrap:wrap}
+    .disclaimer{background:rgba(255,204,51,.15);border:1px solid var(--line);padding:12px;border-radius:12px;margin-top:10px}
+
+    /* Responsive */
+    @media (max-width:960px){
+      .hero-grid{grid-template-columns:1fr}
+      .article h1{font-size:28px}
+      .card img{height:220px}
+      .nav{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- THEME -->
+  <script>
+    const saved = localStorage.getItem("theme");
+    if(saved === "dark"){document.documentElement.setAttribute("data-theme","dark");}
+  </script>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo">
+        <div class="logo-badge">TV</div>
+        <span>भारत न्यूज़ नेटवर्क</span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#">होम</a>
+        <a href="#">एजुकेशन</a>
+        <a href="#">जॉब्स</a>
+        <a href="#">रिपोर्ट्स</a>
+        <a href="#">वीडियो</a>
+        <a href="#">फ़ैक्ट-चेक</a>
+      </nav>
+      <button class="btn ghost theme-toggle" id="themeBtn" aria-label="थीम बदलें">🌓</button>
+      <a class="btn brand" href="#full-story">स्पेशल कवरेज</a>
+    </div>
+    <div class="breaking">
+      <div class="container breaking-inner">
+        <span class="pill">BREAKING</span>
+        <div class="marquee" aria-live="polite">
+          <span>
+            SSC एग्ज़ाम विवाद: छात्र संगठन ने पारदर्शिता की मांग की •
+            आयोग बोला—जांच प्रक्रिया जारी, अफ़वाहों से बचें •
+            [तारीख] को दायर जनहित याचिका पर अगली सुनवाई [तारीख] •
+            कई शहरों में शांतिपूर्ण प्रदर्शन, प्रशासन ने सुरक्षा बढ़ाई
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero container">
+    <div class="grid hero-grid">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1584697964196-0f45b2b1f2a2?q=80&w=1600&auto=format&fit=crop" alt="एग्ज़ाम हॉल का प्रतिनिधि चित्र" />
+        <div class="meta" style="margin:10px 0;">
+          <span class="badge">SSC विशेष</span>
+          <span>अपडेटेड: <strong>[DD MMM YYYY, 18:30]</strong></span>
+          <span>स्थान: ऑल इंडिया</span>
+        </div>
+        <h2 style="margin:6px 0 0">SSC एग्ज़ाम पर सवाल: क्या हुआ, कब हुआ, आगे क्या?</h2>
+        <p class="note">यह इन-डेप्थ रिपोर्ट सार्वजनिक उपलब्ध दस्तावेज़ों, प्रेस विज्ञप्तियों और मीडिया रिपोर्टों पर आधारित है। आधिकारिक पुष्टि आते ही पेज अपडेट करें।</p>
+      </article>
+
+      <aside class="card side" aria-label="टॉप अपडेट्स">
+        <h3 style="margin-top:0">टॉप अपडेट्स</h3>
+        <div class="mini-card">
+          <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=600&auto=format&fit=crop" alt="">
+          <div>
+            <a href="#keypoints"><strong>5 बड़ी बातें:</strong> आरोप, जांच, डेटलाइन, छात्रों की मांगें, आगे की प्रक्रिया</a>
+            <div class="meta">[आज, 12:05]</div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?q=80&w=600&auto=format&fit=crop" alt="">
+          <div>
+            <a href="#timeline"><strong>टाइमलाइन:</strong> घटनाओं का क्रम [तारीख] से [तारीख] तक</a>
+            <div class="meta">[आज, 11:40]</div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <img src="https://images.unsplash.com/photo-1557862921-37829c790f19?q=80&w=600&auto=format&fit=crop" alt="">
+          <div>
+            <a href="#official"><strong>आधिकारिक बयान:</strong> आयोग/मंत्रालय के अपडेट्स</a>
+            <div class="meta">[कल, 19:15]</div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=600&auto=format&fit=crop" alt="">
+          <div>
+            <a href="#faq"><strong>FAQ:</strong> एग्ज़ाम री-शेड्यूल, री-इम्बर्समेंट, शिकायत कैसे करें</a>
+            <div class="meta">[कल, 17:20]</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Full Story -->
+  <main id="full-story" class="container article">
+    <header>
+      <h1>SSC एग्ज़ाम विवाद की पूरी कहानी: तथ्य, प्रतिक्रियाएँ और आगे का रोडमैप</h1>
+      <div class="byline">
+        <span>रिपोर्ट: संपादकीय डेस्क</span> •
+        <span>प्रकाशित: [DD MMM YYYY, 10:00]</span> •
+        <span>अपडेटेड: [DD MMM YYYY, 18:30]</span>
+      </div>
+    </header>
+
+    <!-- Key points -->
+    <section id="keypoints" class="keypoints" aria-label="मुख्य बातें">
+      <strong>मुख्य बातें (One-Glance Recap)</strong>
+      <ul>
+        <li>कई अभ्यर्थियों ने परीक्षा प्रक्रिया में अनियमितताओं के आरोप लगाए; आधिकारिक जांच की मांग तेज़।</li>
+        <li>आयोग ने कहा—“जांच प्रोटोकॉल के अनुसार तथ्य जुटाए जा रहे हैं, अफ़वाहें न फैलाएँ।”</li>
+        <li>कई शहरों में शांतिपूर्ण प्रदर्शन; अभ्यर्थियों ने पारदर्शिता, उत्तर-कुंजी और लॉग्स साझा करने की मांग रखी।</li>
+        <li>कानूनी मोर्चे पर याचिकाएँ दायर; अगली सुनवाई [तारीख] को संभावित।</li>
+        <li>छात्र-हित उपाय: हेल्पडेस्क, आपत्तियाँ दर्ज करने की विंडो और संभावित रि-शेड्यूल पर नज़र।</li>
+      </ul>
+    </section>
+
+    <!-- Long Article (approx 4 pages worth of reading on mobile/desktop) -->
+    <section aria-label="इन-डेप्थ रिपोर्ट">
+      <h2>1) पृष्ठभूमि: SSC परीक्षाओं का ढांचा और प्रक्रिया</h2>
+      <p>
+        स्टाफ़ सिलेक्शन कमीशन (SSC) केंद्र सरकार के विभिन्न विभागों/मंत्रालयों में भर्ती हेतु परीक्षाएँ आयोजित करता है।
+        सामान्यतः प्रक्रिया में अधिसूचना, आवेदन, एडमिट कार्ड, परीक्षा, उत्तर-कुंजी, आपत्तियाँ, संशोधित कुंजी और परिणाम चरण शामिल होते हैं।
+        पारदर्शिता सुनिश्चित करने के लिए सर्वर-लॉग, शिफ़्ट-वार रिपोर्ट और सेंटर्स की ऑडिटिंग जैसे उपाय अहम हैं।
+      </p>
+      <p>
+        हाल में सोशल मीडिया/स्थानीय रिपोर्टों में कुछ अनियमितताओं के आरोप सामने आए हैं। इन पर आयोग/प्राधिकरण की
+        ओर से प्रतिक्रियाएँ और आंतरिक/बाहरी जाँच प्रक्रियाएँ महत्वपूर्ण होंगी। इस रिपोर्ट में हम केवल सार्वजनिक
+        दस्तावेज़ों पर आधारित तथ्य संकलित कर रहे हैं और किसी निष्कर्ष से पहले आधिकारिक पुष्टि का इंतज़ार आवश्यक मानते हैं।
+      </p>
+
+      <h2>2) शिकायतें और आरोप: क्या-क्या मुद्दे उठे?</h2>
+      <p>
+        अभ्यर्थियों ने मुख्य रूप से तकनीकी गड़बड़ी, कथित लीक की अफ़वाहें, सेंटर्स पर संचालन संबंधी समस्याएँ, और
+        शिफ़्ट-वार कठिनाई में असमानता जैसे बिंदु उठाए। ध्यान रहे कि ये <em>आरोप</em> हैं—इनकी पुष्टि/खण्डन के लिए
+        आधिकारिक जाँच ही निर्णायक होगी। स्वतंत्र फ़ैक्ट-चेक और सत्यापन आवश्यक है।
+      </p>
+      <p>
+        कई छात्रों ने पारदर्शिता के लिये विस्तृत उत्तर-कुंजी, प्रश्न-पत्र, और उम्मीदवार-विशिष्ट लॉग्स (जैसे लॉग-इन समय,
+        सबमिशन टाइमस्टैम्प, रीकनेक्ट इवेंट्स) सार्वजनिक करने की माँग रखी है ताकि त्रुटियों की वस्तुनिष्ठ समीक्षा हो सके।
+      </p>
+
+      <h2>3) आधिकारिक पक्ष और जाँच की स्थिति</h2>
+      <p id="official">
+        आयोग/प्रशासन की ओर से जारी बयानों के अनुसार, शिकायतें संज्ञान में ली गई हैं और निर्धारित SOP के तहत
+        तथ्यों का संकलन, केंद्रों की रिपोर्ट, और टेक्निकल ऑडिट कराए जा रहे हैं। साथ ही, उम्मीदवारों से अपील की गई है कि
+        सत्यापित सूचना पर ही भरोसा करें और अनावश्यक अफ़वाहों से दूर रहें। 
+      </p>
+      <p class="quote">
+        “प्रक्रिया-गत प्रत्येक चरण का परीक्षण किया जा रहा है। आवश्यकतानुसार उचित कार्रवाई सुनिश्चित की जाएगी।”
+        — आधिकारिक बयान (संदर्भ: प्रेस नोट/वेबसाइट लिंक जोड़ें)
+      </p>
+
+      <h2 id="timeline">4) टाइमलाइन: कब क्या हुआ?</h2>
+      <div class="timeline">
+        <div class="t-item">
+          <strong>[तारीख]</strong> — परीक्षा का आयोजन; कुछ केंद्रों से तकनीकी समस्या की सूचनाएँ।
+        </div>
+        <div class="t-item">
+          <strong>[तारीख]</strong> — सोशल मीडिया पर विभिन्न दावे/वीडियो प्रसारित; छात्रों ने पारदर्शिता की माँग दोहराई।
+        </div>
+        <div class="t-item">
+          <strong>[तारीख]</strong> — आयोग का प्रारम्भिक बयान; विस्तृत जाँच की बात।
+        </div>
+        <div class="t-item">
+          <strong>[तारीख]</strong> — जनहित याचिका/कानूनी कार्यवाही की खबर; अगली सुनवाई निर्धारित।
+        </div>
+        <div class="t-item">
+          <strong>[तारीख]</strong> — हेल्पडेस्क/ग्रिवेंस पोर्टल व विंडो की घोषणा।
+        </div>
+      </div>
+
+      <h2>5) छात्रों की आवाज़: मैदान से प्रतिक्रियाएँ</h2>
+      <p>
+        कई अभ्यर्थियों ने शांतिपूर्ण ढंग से अपनी माँगें रखीं—पारदर्शी जाँच, उत्तर-कुंजी/कॉपी की उपलब्धता, और
+        यदि आवश्यक हो तो प्रभावित शिफ़्ट्स के लिए पुनर्परीक्षा। कुछ ने परीक्षा शेड्यूलिंग और लॉजिस्टिक्स को बेहतर बनाने
+        के सुझाव दिए, जैसे बैक-अप सर्वर्स, रीयल-टाइम हेल्पलाइन, और सेंटर-ऑडिट रिपोर्ट का सार्वजनिक प्रकाशन।
+      </p>
+
+      <h2>6) आगे क्या? संभावित रोडमैप</h2>
+      <ul class="keypoints">
+        <li>आधिकारिक जाँच पूरी होने के बाद विस्तृत रिपोर्ट/प्रेस नोट जारी होने की संभावना।</li>
+        <li>यदि पुष्टि हुई तो उत्तरदायित्व तय कर कार्रवाई; यदि नहीं, तो स्पष्टीकरण व प्रक्रिया-सुधार।</li>
+        <li>पारदर्शिता बढ़ाने हेतु परीक्षा-लॉग्स/एनोमली रिपोर्ट साझा करने पर निर्णय।</li>
+        <li>प्रभावित शिफ़्ट/केंद्र के लिए रि-शेड्यूल पर विचार (यदि आवश्यक)।</li>
+      </ul>
+
+      <h2 id="faq">7) FAQ: छात्रों के सबसे आम सवाल</h2>
+      <p><strong>प्र. क्या परीक्षा दोबारा होगी?</strong><br>
+        उ. यह पूरी तरह जाँच के निष्कर्ष और आधिकारिक आदेश पर निर्भर करेगा।</p>
+      <p><strong>प्र. शिकायत दर्ज कैसे करें?</strong><br>
+        उ. आधिकारिक वेबसाइट/ग्रिवेंस पोर्टल पर जाएँ। रेफ़रेंस नंबर सुरक्षित रखें; ई-मेल/एसएमएस की प्रति भी रखें।</p>
+      <p><strong>प्र. क्या फ़ीस रिफंड/री-इम्बर्समेंट संभव है?</strong><br>
+        उ. केवल संबंधित आधिकारिक अधिसूचना के अनुसार। नई सूचना आते ही अपडेट करें।</p>
+
+      <h2>8) फ़ैक्ट-चेक और स्रोत</h2>
+      <p>
+        इस विषय में कई अनौपचारिक दावे भी फैलते हैं। हर दावे को प्रकाशित करने से पहले
+        <em>कम से कम दो विश्वसनीय स्रोत</em> (आधिकारिक वेबसाइट, आदेश/प्रेस-नोट, अदालत के आदेश, प्रतिष्ठित मीडिया)
+        से मिलान करें। नीचे “स्रोत” सेक्शन में लिंक्स जोड़ें।
+      </p>
+
+      <h2>9) निष्कर्ष</h2>
+      <p>
+        SSC परीक्षाएँ लाखों युवाओं के भविष्य से जुड़ी हैं। इसलिए पारदर्शिता, समयबद्ध जाँच और स्पष्ट संचार आवश्यक है।
+        जब तक जाँच पूर्ण न हो, किसी भी निष्कर्ष पर पहुँचने से बचें और आधिकारिक अपडेट्स पर भरोसा करें।
+      </p>
+
+      <div class="tags" aria-label="टैग्स">
+        <span class="tag">#SSCExams</span>
+        <span class="tag">#Education</span>
+        <span class="tag">#Students</span>
+        <span class="tag">#FactCheck</span>
+      </div>
+
+      <h2 style="margin-top:28px">स्रोत (लिंक जोड़ें)</h2>
+      <ul class="note">
+        <li>[आधिकारिक वेबसाइट/प्रेस नोट का लिंक]</li>
+        <li>[अदालत/याचिका से जुड़ा सार्वजनिक दस्तावेज़]</li>
+        <li>[विश्वसनीय मीडिया रिपोर्ट 1]</li>
+        <li>[विश्वसनीय मीडिया रिपोर्ट 2]</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Editorial Policy</a>
+        <a href="#">Privacy</a>
+        <a href="#">Contact</a>
+        <a href="#">Advertise</a>
+      </div>
+      <div class="disclaimer">
+        <strong>डिस्क्लेमर:</strong> यह पेज टेम्पलेट उद्देश्य से है। किसी भी व्यक्ति/संस्था पर आरोप का प्रकाशन
+        करते समय आधिकारिक दस्तावेज़, आदेश और सत्यापित स्रोत अनिवार्य रूप से जोड़ें। असत्य/अधूरी जानकारी से बचें।
+      </div>
+      <p style="margin-top:12px;">© 2025 भारत न्यूज़ नेटवर्क</p>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const btn = document.getElementById('themeBtn');
+    btn?.addEventListener('click',()=> {
+      const isDark = document.documentElement.getAttribute('data-theme')==='dark';
+      document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+    });
+  </script>
+</body>
+</html>
